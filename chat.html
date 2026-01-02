@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat</title>
+
+  <script src="https://unpkg.com/@cometchat/chat-uikit-web@latest/dist/index.js"></script>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #000;
+    }
+    #cc {
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="cc"></div>
+
+  <script>
+    const appId = "1673755927350b60a";
+    const region = "eu";
+    const authKey = "0efbc83901ae17a121612b0c0f8e5b179d012548";
+
+    const params = new URLSearchParams(window.location.search);
+    const uid = params.get("uid");
+
+    if (!uid) {
+      document.body.innerHTML = "<div style='color:white;padding:20px'>UID yok</div>";
+      throw new Error("UID missing");
+    }
+
+    CometChatUIKit.init({ appId, region, authKey })
+      .then(() => CometChatUIKit.login({ uid }))
+      .then(() => {
+        CometChatUIKit.launch({
+          widgetSettings: {
+            display: "embedded",
+            container: "#cc"
+          }
+        });
+      })
+      .catch(console.error);
+  </script>
+</body>
+</html>
